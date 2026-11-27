@@ -4,46 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cryptex — devine l’article Wikipédia</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
 <style>
-:root{--bg:#4a7a8a;--side:#ffe03a;--sheet:#f6f8fa;--ink:#1c2530;--box:#2e2e2e;--ok:#2e9d57}
+:root{--bg:#0d4a2b;--side:#b0102a;--gold:#ffd24a;--sheet:#fff8e6;--ink:#2a1a14;--box:#23332b;--ok:#1e8a4c;--xm:"Mountains of Christmas","Segoe Script","Brush Script MT",cursive}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-aside{background:var(--side);margin:14px 0 14px 14px;border-radius:14px;padding:16px 12px;position:sticky;top:14px;height:calc(100vh - 28px);display:flex;flex-direction:column;color:#2a2400}
-aside h1{margin:0 0 4px;font:700 1.3rem Georgia,serif;text-align:center}
-.stat{text-align:center;font-size:.85rem;margin-bottom:8px}
-#sort{font:inherit;font-size:.8rem;background:none;border:0;cursor:pointer;text-decoration:underline;color:inherit;margin-bottom:4px}
+body{background:radial-gradient(#ffffff26 1.5px,transparent 1.6px) 0 0/26px 26px,var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:24px}
+.lights{position:fixed;top:0;left:0;right:0;height:24px;z-index:6;display:flex;justify-content:space-around;align-items:center;background:linear-gradient(#000a,#0000)}
+.lights i{width:11px;height:15px;border-radius:50% 50% 45% 45%;animation:blink 1.6s ease-in-out infinite}
+.lights i:nth-child(4n+1){background:#ff3b3b;box-shadow:0 0 9px #ff3b3b}
+.lights i:nth-child(4n+2){background:#ffe14a;box-shadow:0 0 9px #ffe14a}
+.lights i:nth-child(4n+3){background:#3bd16f;box-shadow:0 0 9px #3bd16f}
+.lights i:nth-child(4n){background:#4aa8ff;box-shadow:0 0 9px #4aa8ff}
+@keyframes blink{50%{opacity:.3}}
+.snow{position:fixed;top:-30px;color:#fff;opacity:.85;pointer-events:none;z-index:5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+.app{display:grid;grid-template-columns:240px 1fr 330px;min-height:calc(100vh - 24px)}
+aside{background:linear-gradient(#c8102e,#8c0b20);border:3px solid var(--gold);margin:14px 0 14px 14px;border-radius:14px;padding:16px 12px;position:sticky;top:38px;height:calc(100vh - 52px);display:flex;flex-direction:column;color:#fff;box-shadow:0 6px 18px #0007}
+aside h1{margin:0 0 2px;font:700 2rem/1.1 var(--xm);text-align:center;background:linear-gradient(90deg,#ffd24a,#fff6c2,#ffd24a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;font-size:.85rem;color:#ffe9b0;margin-bottom:6px}
+.stat{text-align:center;font-size:.85rem;margin-bottom:8px;color:#ffe9b0}
+#sort{font:inherit;font-size:.8rem;background:none;border:0;cursor:pointer;text-decoration:underline;color:#ffe9b0;margin-bottom:4px}
 #list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;font-size:.95rem}
 #list li{display:grid;grid-template-columns:34px 1fr 14px;gap:4px;align-items:center;padding:1px 4px}
-#list .c{width:12px;height:12px;border-radius:3px;background:#d33}
-#list .warm .c{background:#f0a020}#list .hot .c{background:#e8d020}#list .ok .c{background:var(--ok)}
-#list .ok{font-weight:700}
+#list .c{width:12px;height:12px;border-radius:50%;background:#ff7a7a;border:1px solid #fff}
+#list .warm .c{background:#f0a020}#list .hot .c{background:#ffe14a}#list .ok .c{background:#3bd16f}
+#list .ok{font-weight:700;color:#d6ffe4}
 main{padding:14px 18px 50px;max-width:1000px;width:100%}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 form{display:flex;gap:8px;flex:1;min-width:240px}
-input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid #fff8;border-radius:6px;background:#1b2e36;color:#fff}
-button{font:inherit;cursor:pointer;border:1px solid #fff8;background:#ffffff22;color:#fff;border-radius:6px;padding:7px 12px}
-button:hover{background:#ffffff40}
-button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.win{display:none;background:#0a6b2c;color:#fff;border-radius:8px;padding:12px 16px;margin-bottom:12px}
+input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:2px solid var(--gold);border-radius:8px;background:var(--sheet);color:var(--ink)}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid #fff;background:linear-gradient(#ffd24a,#e6a800);color:#5a0a14;border-radius:8px;padding:7px 12px}
+button:hover{filter:brightness(1.1)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.win{display:none;background:#0a6b2c;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:12px}
 .win a{color:#b8ffcf}
-#msg{min-height:1.4em;color:#e6f0f3;font-size:.9rem;margin-bottom:8px}
-.sheet{background:var(--sheet);border-radius:10px;padding:24px 28px;min-height:260px}
-.sheet h2{margin:0 0 18px;font:700 1.6rem/1.4 Georgia,serif}
+#msg{min-height:1.4em;color:#ffe9b0;font-size:.9rem;margin-bottom:8px}
+.sheet{background:var(--sheet);border:3px solid var(--gold);box-shadow:0 0 0 4px var(--side),0 8px 22px #0008;border-radius:12px;padding:24px 28px;min-height:260px}
+.sheet h2{margin:0 0 18px;font:700 2rem/1.3 var(--xm);color:var(--side)}
 .sheet p{margin:0 0 14px;font-family:Georgia,"Times New Roman",serif;line-height:1.95}
 .w{display:inline-block;vertical-align:baseline}
 .b{background:var(--box);border-radius:3px;height:1.15em;line-height:1.15em;margin:0 1px -.2em;text-align:center;overflow:hidden;white-space:nowrap}
 .b i{font:normal .78em ui-monospace,Menlo,monospace;padding:0 4px}
 .r.new{color:var(--ok);font-weight:700}
+.photo{margin:14px 14px 14px 12px;position:sticky;top:38px;align-self:start}
+.frame{padding:12px;border-radius:16px;background:linear-gradient(135deg,#ffe48a,#c88a00 50%,#ffe48a);box-shadow:0 8px 24px #000a}
+.ring{border:8px dotted #ff3b3b;border-radius:10px;line-height:0;background:#fff;animation:chase 1.2s steps(1) infinite}
+@keyframes chase{0%{border-color:#ff3b3b}25%{border-color:#ffe14a}50%{border-color:#3bd16f}75%{border-color:#4aa8ff}}
+.frame img{width:100%;height:calc(100vh - 170px);object-fit:cover;object-position:40% 50%;display:block}
+.ribbon{margin:10px auto 0;text-align:center;font:700 1.6rem/1.3 var(--xm);color:#fff;background:var(--side);border:2px solid var(--gold);border-radius:8px;padding:2px 8px}
+@media (max-width:1000px){.app{grid-template-columns:240px 1fr}.photo{grid-column:1/-1;position:static;margin:0 14px 14px}.frame img{height:60vh}}
 @media (max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:34vh;margin:10px 10px 0}.sheet{padding:16px}}
+@media (prefers-reduced-motion:reduce){.lights i,.ring{animation:none}}
 </style>
 </head>
 <body>
+<div class="lights" id="lights"></div>
 <div class="app">
   <aside>
-    <h1>Cryptex</h1>
+    <h1>🎄 Cryptex 🎅</h1>
+    <div class="sub">✨ Joyeux Noël ✨</div>
     <div class="stat" id="stat">&nbsp;</div>
     <button id="sort">Trier par proximité</button>
     <ul id="list"></ul>
@@ -59,6 +80,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
     <div id="msg"></div>
     <div class="sheet" id="sheet" aria-live="polite">Chargement…</div>
   </main>
+  <div class="photo"><div class="frame"><div class="ring"><img src="photo.jpg" alt="Portrait dans un atelier"></div></div><div class="ribbon">Joyeux Noël !</div></div>
 </div>
 
 <script>
@@ -216,6 +238,8 @@ $("bNew").onclick = () => load(false);
 $("bDaily").onclick = () => load(true);
 $("bGive").onclick = () => { if(!P||done) return; done=true; endMsg(false); save(); render(); };
 $("sort").onclick = () => { sortProx=!sortProx; $("sort").textContent = sortProx ? "Trier par ordre" : "Trier par proximité"; render(); };
+const L=$("lights"); for(let i=0;i<46;i++){ const e=document.createElement("i"); e.style.animationDelay=(i%4)*.4+"s"; L.appendChild(e); }
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){ for(let i=0;i<36;i++){ const e=document.createElement("span"); e.className="snow"; e.textContent=["❄","❅","❆"][i%3]; e.style.cssText=`left:${Math.random()*100}vw;font-size:${10+Math.random()*16}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*14}s`; document.body.appendChild(e); } }
 loadVec().then(() => load(true));
 </script>
 </body>
